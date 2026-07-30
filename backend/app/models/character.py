@@ -7,24 +7,35 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, Field
-
+from .equipment import *
 
 class CharacterCreate(BaseModel):
     """Schema for creating a new character."""
 
     name: str = Field(..., min_length=1, max_length=100, description="Character name")
-    class_name: str = Field(..., description="Character class (e.g., Knight, Sage, Trickster)")
-    level: int = Field(default=1, ge=1, le=10, description="Character level")
-    stats: dict[str, int] = Field(
+    level: int = Field(default=5, ge=5, le=60, description="Character level")
+    description: str = Field(..., min_length=0, max_length=144, description="Description of the character")
+    fabula: int = Field(default=3, ge=0, description="Fabula points")
+    exp: int = Field(default=0, ge=0, le=10, description= "Experience points")
+    zenit: int = Field(default=0, ge=0, description="How much zenit (currency) you have")
+    traits: dict[str, str] = Field(..., description="Descriptions for Identity, Theme, and Origin")
+    bonds: dict[str, str] = Field(..., description="Person bonded with and the types of bond(s)")
+    classes: dict[str, int] = Field(..., default_factory = dict, description="Mapping of class name -> level (e.g., Arcanist 2, Dark Blade 3, Fury 1)")
+    attributes: dict[str, int] = Field(
         default_factory=lambda: {"Might": 1, "Agility": 1, "Intellect": 1, "Willpower": 1},
         description="Core stats",
     )
-    hit_points: int = Field(default=10, ge=0, description="Current hit points")
-    max_hit_points: int = Field(default=10, ge=0, description="Maximum hit points")
-    karma: int = Field(default=3, ge=0, description="Karma pool")
-    equipment: list[str] = Field(default_factory=list, description="Equipment list")
+    current_hp: int = Field(default=35, ge=0, description="Current hit points")
+    max_hp: int = Field(default=35, ge=35, description="Maximum hit points")
+    current_mp: int = Field(default=35, ge=0, description="Current mind points")
+    max_mp: int = Field(default=35, ge=35, description="Maximum mind points")
+    current_ip: int = Field(default=6, ge=0, description="Current inventory points")
+    max_ip: int = Field(default=6, ge=0, description="Maximum inventory points")
+    equipment: list[Weapon | Armor | Shield | Accessory] = Field(
+        default_factory=list,
+        description="Equipment list"
+    )
     spells: list[str] = Field(default_factory=list, description="Known spells")
-    background: str = Field(default="", description="Character background")
     notes: str = Field(default="", description="Additional notes")
 
 
@@ -32,15 +43,26 @@ class CharacterUpdate(BaseModel):
     """Schema for updating an existing character."""
 
     name: Optional[str] = Field(None, min_length=1, max_length=100)
-    class_name: Optional[str] = None
-    level: Optional[int] = Field(None, ge=1, le=10)
-    stats: Optional[dict[str, int]] = None
-    hit_points: Optional[int] = Field(None, ge=0)
-    max_hit_points: Optional[int] = Field(None, ge=0)
-    karma: Optional[int] = Field(None, ge=0)
-    equipment: Optional[list[str]] = None
+    level: Optional[int] = Field(None, ge=5, le=60)
+    description: Optional[str] = Field(None, min_length=0, max_length=144)
+    fabula: Optional[int] = Field(None, ge=0)
+    exp: Optional[int] = Field(None, ge=0, le=10)
+    zenit: Optional[int] = Field(None, ge=0)
+
+    traits: Optional[dict[str, str]] = None
+    bonds: Optional[dict[str, str]] = None
+    classes: Optional[dict[str, int]] = None
+    attributes: Optional[dict[str, int]] = None
+
+    current_hp: Optional[int] = Field(None, ge=0)
+    max_hp: Optional[int] = Field(None, ge=0)
+    current_mp: Optional[int] = Field(None, ge=0)
+    max_mp: Optional[int] = Field(None, ge=0)
+    current_ip: Optional[int] = Field(None, ge=0)
+    max_ip: Optional[int] = Field(None, ge=0)
+
+    equipment: Optional[list[Weapon | Armor | Shield | Accessory]] = None
     spells: Optional[list[str]] = None
-    background: Optional[str] = None
     notes: Optional[str] = None
 
 

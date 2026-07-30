@@ -2,6 +2,17 @@
 Emarillion - Home Page
 Main landing page with navigation to all 5 toolkit sections.
 """
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from backend.database import Base, engine
+from backend.models import Character, Adversary, Combat
+
+Base.metadata.create_all(bind=engine)
+
 
 import streamlit as st
 
@@ -10,6 +21,17 @@ st.set_page_config(
     page_icon="⚔️",
     layout="centered",
 )
+
+# Use st.html() for pure CSS (preferred over st.markdown with unsafe_allow_html)
+st.html("""
+<style>
+    .st-key-nav_char button     { background-color: #009999 !important; border-color: #009999 !important; }
+    .st-key-nav_adversary button { background-color: #990033 !important; border-color: #990033 !important; }
+    .st-key-nav_reference button { background-color: #229911 !important; border-color: #229911 !important; }
+    .st-key-nav_combat button    { background-color: #116666 !important; border-color: #116666 !important; }
+    .st-key-nav_ema button       { background-color: #FF9999 !important; border-color: #FF9999 !important; }
+</style>
+""")
 
 st.title("⚔️ Emarillion")
 st.markdown("### A Fabula Ultima GM Toolkit")
@@ -26,7 +48,6 @@ with col1:
     if st.button(
         "🧙 Character Builder",
         use_container_width=True,
-        type="primary",
         key="nav_char",
     ):
         st.switch_page("pages/1_character_builder.py")
@@ -75,3 +96,4 @@ st.caption(
     "Phase 1 — Web application scaffolding. "
     "Backend API at `http://localhost:8000`."
 )
+

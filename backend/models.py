@@ -15,6 +15,7 @@ class Character(Base):
     classes = Column(JSON)
     spells = Column(JSON)
     equipment = Column(JSON)
+    notes = Column(String)
 
 class Adversary(Base):
     __tablename__ = "adversaries"
