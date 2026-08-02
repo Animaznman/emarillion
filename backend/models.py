@@ -1,13 +1,17 @@
 # Define the SQLAlchemy ORM models that map directly to database tables
 
 from sqlalchemy import Column, Integer, String, JSON
+from sqlalchemy import func
+import uuid
 from .database import Base
+
 
 class Character(Base):
     __tablename__ = "characters"
 
-    id = Column(Integer, primary_key = True, index = True)
-    name = Column(String, index = True)
+    id = Column(Integer, primary_key=True, index=True)
+    uid = Column(String, index=True, unique=True, default=lambda: str(uuid.uuid4()))
+    name = Column(String, index=True)
     level = Column(Integer)
     traits = Column(JSON)
     stats = Column(JSON)
@@ -15,7 +19,7 @@ class Character(Base):
     classes = Column(JSON)
     spells = Column(JSON)
     equipment = Column(JSON)
-    notes = Column(String)
+    notes = Column(JSON)
 
 class Adversary(Base):
     __tablename__ = "adversaries"

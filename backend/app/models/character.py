@@ -22,7 +22,7 @@ class CharacterCreate(BaseModel):
     bonds: dict[str, str] = Field(..., description="Person bonded with and the types of bond(s)")
     classes: dict[str, int] = Field(..., default_factory = dict, description="Mapping of class name -> level (e.g., Arcanist 2, Dark Blade 3, Fury 1)")
     attributes: dict[str, int] = Field(
-        default_factory=lambda: {"Might": 1, "Agility": 1, "Intellect": 1, "Willpower": 1},
+        default_factory=lambda: {"Might": 1, "Dexterity": 1, "Insight": 1, "Willpower": 1},
         description="Core stats",
     )
     current_hp: int = Field(default=35, ge=0, description="Current hit points")
